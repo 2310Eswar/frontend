@@ -3,7 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { usersApi } from "@/lib/api/endpoints";
 import { toast } from "sonner";
 import { useState } from "react";
-import { Search, Users, ShieldCheck, Store, User, ExternalLink, UserCircle } from "lucide-react";
+import { Search, Users, ShieldCheck, Store, User, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/admin/users")({
   component: AdminUsers,
@@ -156,7 +156,7 @@ function AdminUsers() {
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
                       {user.role === 'ROLE_SELLER' && (
-                        <Link to={`/admin/sellers/${user.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 text-primary px-3 py-2 text-xs font-semibold hover:bg-primary/20 transition-colors shadow-sm">
+                        <Link to="/admin/sellers/$id" params={{ id: String(user.id) }} className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 text-primary px-3 py-2 text-xs font-semibold hover:bg-primary/20 transition-colors shadow-sm">
                           <ExternalLink className="h-3.5 w-3.5" />
                           View Profile
                         </Link>

@@ -17,6 +17,11 @@
   --radius-2xl: 2rem;      /* 32px - large hero */
   --radius-full: 9999px;   /* pills, avatars */
 
+  /* Easing curves for buttery motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
   /* Color mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -131,13 +136,13 @@
 
 /* Custom utilities using @utility so they can be @apply'd anywhere */
 @utility transition-fast {
-  transition: all 150ms ease-out;
+  transition: all 200ms var(--ease-smooth);
 }
 @utility transition-normal {
-  transition: all 200ms ease-out;
+  transition: all 300ms var(--ease-smooth);
 }
 @utility transition-slow {
-  transition: all 300ms ease-out;
+  transition: all 450ms var(--ease-smooth);
 }
 @utility elevation-1 {
   box-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 1px 3px -1px rgb(0 0 0 / 0.04);
@@ -193,11 +198,11 @@
     background: var(--color-primary);
     cursor: pointer;
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.15);
-    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
   }
   &::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
-    box-shadow: 0 4px 8px rgb(0 0 0 / 0.2);
+    transform: scale(1.2);
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
   }
   &::-moz-range-thumb {
     width: 18px; height: 18px;
@@ -211,12 +216,14 @@
 /* Base styles */
 @layer base {
   * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   /* Input base styles */
@@ -261,22 +268,64 @@
   to { opacity: 1; }
 }
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes slide-down {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: scale(1); }
 }
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.8); }
+  60% { opacity: 1; transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(var(--color-primary) / 0.4); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes shimmer-bg {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 
-.animate-fade-in { animation: fade-in 200ms ease-out; }
-.animate-slide-up { animation: slide-up 200ms ease-out; }
-.animate-slide-down { animation: slide-down 200ms ease-out; }
-.animate-scale-in { animation: scale-in 150ms ease-out; }
+.animate-fade-in { animation: fade-in 350ms var(--ease-smooth) both; }
+.animate-slide-up { animation: slide-up 450ms var(--ease-smooth) both; }
+.animate-slide-down { animation: slide-down 350ms var(--ease-smooth) both; }
+.animate-scale-in { animation: scale-in 250ms var(--ease-spring) both; }
+.animate-pop-in { animation: pop-in 400ms var(--ease-spring) both; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* Staggered children animation helper */
+.stagger > * { animation: slide-up 500ms var(--ease-smooth) both; }
+.stagger > *:nth-child(1) { animation-delay: 40ms; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 160ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 240ms; }
+.stagger > *:nth-child(7) { animation-delay: 280ms; }
+.stagger > *:nth-child(8) { animation-delay: 320ms; }
+
+/* Shimmer skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--color-muted) 25%, oklch(from var(--color-muted) calc(l + 0.05)) 50%, var(--color-muted) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer-bg 1.6s infinite linear;
+}
 
 /* Form error state */
 .input-error {
@@ -330,4 +379,23 @@
   @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-xl dark:bg-black/40 dark:border-white/10;
 }
 
+/* Animated gradient text */
+@utility text-gradient-animated {
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 6s ease infinite;
+}
+
 /* Button base styles are in Button.tsx */
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
