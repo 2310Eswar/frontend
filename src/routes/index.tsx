@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { categoriesApi, productsApi } from "@/lib/api/endpoints";
 import { ProductCard } from "@/components/ProductCard";
-import { ChevronRight, Smartphone, Shirt, Laptop, Home as HomeIcon, Dumbbell, Footprints, Package, Watch, Flame, TrendingUp } from "lucide-react";
+import { ChevronRight, Smartphone, Shirt, Laptop, Hop as HomeIcon, Dumbbell, Footprints, Package, Watch, Flame, TrendingUp } from "lucide-react";
 
 const getCategoryIcon = (name: string, className: string) => {
   const n = name.toLowerCase();
