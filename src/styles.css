@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ * All colors use oklch format.
+ * Semantic tokens mapped to Tailwind utilities via @theme inline.
+ */
+
+@theme inline {
+  /* Radius scale */
+  --radius-xs: 0.25rem;    /* 4px - badges, chips */
+  --radius-sm: 0.5rem;     /* 8px - buttons, inputs, cards */
+  --radius-md: 0.75rem;    /* 12px - modals, dropdowns, larger cards */
+  --radius-lg: 1rem;       /* 16px - hero sections, feature blocks */
+  --radius-xl: 1.5rem;     /* 24px - hero banners */
+  --radius-2xl: 2rem;      /* 32px - large hero */
+  --radius-full: 9999px;   /* pills, avatars */
+
+  /* Color mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-price: var(--price);
+  --color-discount: var(--discount);
+  --color-rating: var(--rating);
+}
+
+:root {
+  --radius: 0.5rem; /* base radius for buttons, inputs, cards */
+
+  /* Light mode */
+  --background: oklch(0.99 0.005 280);
+  --foreground: oklch(0.18 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 260);
+
+  /* Primary - slightly deeper for accessibility */
+  --primary: oklch(0.48 0.22 285);
+  --primary-hover: oklch(0.42 0.24 285);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary */
+  --secondary: oklch(0.96 0.008 280);
+  --secondary-foreground: oklch(0.18 0.02 260);
+
+  /* Muted */
+  --muted: oklch(0.96 0.008 280);
+  --muted-foreground: oklch(0.45 0.03 260);
+
+  /* Accent - hot pink/magenta */
+  --accent: oklch(0.68 0.22 350);
+  --accent-foreground: oklch(1 0 0);
+
+  /* Destructive */
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* Border & Input */
+  --border: oklch(0.90 0.008 280);
+  --input: oklch(0.90 0.008 280);
+  --ring: oklch(0.48 0.22 285);
+
+  /* Semantic */
+  --success: oklch(0.58 0.16 155);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.75 0.15 70);
+  --warning-foreground: oklch(0.18 0.02 260);
+  --price: oklch(0.18 0.02 260);
+  --discount: oklch(0.58 0.18 155);
+  --rating: oklch(0.75 0.18 70);
+}
+
+.dark {
+  --background: oklch(0.12 0.02 280);
+  --foreground: oklch(0.98 0.01 280);
+  --card: oklch(0.16 0.02 280);
+  --card-foreground: oklch(0.98 0.01 280);
+  --popover: oklch(0.16 0.02 280);
+  --popover-foreground: oklch(0.98 0.01 280);
+
+  --primary: oklch(0.62 0.24 285);
+  --primary-hover: oklch(0.68 0.26 285);
+  --primary-foreground: oklch(0.12 0.02 280);
+
+  --secondary: oklch(0.20 0.02 280);
+  --secondary-foreground: oklch(0.98 0.01 280);
+
+  --muted: oklch(0.20 0.02 280);
+  --muted-foreground: oklch(0.65 0.03 280);
+
+  --accent: oklch(0.74 0.24 350);
+  --accent-foreground: oklch(0.12 0.02 280);
+
+  --destructive: oklch(0.62 0.24 27);
+  --destructive-foreground: oklch(0.98 0.01 280);
+
+  --border: oklch(0.24 0.02 280);
+  --input: oklch(0.24 0.02 280);
+  --ring: oklch(0.62 0.24 285);
+
+  --success: oklch(0.64 0.18 155);
+  --success-foreground: oklch(0.12 0.02 280);
+  --warning: oklch(0.80 0.17 70);
+  --warning-foreground: oklch(0.12 0.02 280);
+  --price: oklch(0.98 0.01 280);
+  --discount: oklch(0.64 0.18 155);
+  --rating: oklch(0.80 0.18 70);
+}
+
+/* Custom utilities using @utility so they can be @apply'd anywhere */
+@utility transition-fast {
+  transition: all 150ms ease-out;
+}
+@utility transition-normal {
+  transition: all 200ms ease-out;
+}
+@utility transition-slow {
+  transition: all 300ms ease-out;
+}
+@utility elevation-1 {
+  box-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 1px 3px -1px rgb(0 0 0 / 0.04);
+}
+@utility elevation-2 {
+  box-shadow: 0 4px 8px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+}
+@utility elevation-3 {
+  box-shadow: 0 12px 24px -4px rgb(0 0 0 / 0.1), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+}
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-background;
+}
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  &::-webkit-scrollbar {
+    width: 6px; height: 6px;
+  }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-muted-foreground);
+  }
+}
+@utility slider-track {
+  @apply appearance-none w-full h-1.5 bg-muted rounded-full;
+  &::-webkit-slider-thumb { @apply appearance-none h-4 w-4 rounded-full bg-primary border-2 border-white shadow-md; }
+  &::-moz-range-thumb { @apply h-4 w-4 rounded-full bg-primary border-2 border-white; }
+  &::-webkit-slider-runnable-track { @apply h-1.5 bg-muted rounded-full; }
+  &::-moz-range-track { @apply h-1.5 bg-muted rounded-full; }
+}
+@utility slider-custom {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-border);
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.15);
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  &::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.2);
+  }
+  &::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+  }
+}
+
+/* Base styles */
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Input base styles */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select {
+    @apply w-full rounded-sm border border-border bg-background px-3 py-2 text-sm text-foreground
+           placeholder:text-muted-foreground
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-fast;
+  }
+
+  label {
+    @apply mb-1 block text-sm font-medium text-foreground;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { @apply w-1.5 h-1.5; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-muted-foreground/30 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/50; }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in { animation: fade-in 200ms ease-out; }
+.animate-slide-up { animation: slide-up 200ms ease-out; }
+.animate-slide-down { animation: slide-down 200ms ease-out; }
+.animate-scale-in { animation: scale-in 150ms ease-out; }
+
+/* Form error state */
+.input-error {
+  @apply border-destructive focus-visible:ring-destructive;
+}
+
+/* Container utility */
+.container {
+  @apply mx-auto max-w-[1400px] px-3 sm:px-6;
+}
+
+/* Section base */
+.section {
+  @apply py-4 sm:py-6;
+}
+
+/* Card base */
+.card {
+  @apply rounded-xl bg-card border border-border/50 shadow-sm transition-all duration-300 hover:shadow-md hover:border-primary/20;
+}
+
+/* Badge base */
+.badge {
+  @apply inline-flex items-center gap-1 rounded-xs px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide;
+}
+
+/* Link base */
+.link {
+  @apply text-primary underline-offset-2 hover:underline focus-ring;
+}
+
+/* Modern UI Utilities */
+@utility bg-mesh {
+  background-color: var(--color-background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+.dark @utility bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+}
+@utility glass {
+  @apply bg-background/70 backdrop-blur-md border-b border-white/20 shadow-sm dark:border-white/10;
+}
+@utility glass-panel {
+  @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-xl dark:bg-black/40 dark:border-white/10;
+}
+
+/* Button base styles are in Button.tsx */
